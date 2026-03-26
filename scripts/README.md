@@ -15,6 +15,20 @@ scripts/dev-stack start
 scripts/clean --dry-run --full
 ```
 
+## ConnectRPC SDK Publishing
+
+Use these commands to validate and publish the omnichannel ConnectRPC SDKs:
+
+```bash
+scripts/sdk.sh status
+scripts/sdk.sh lint
+scripts/sdk.sh breaking
+scripts/sdk.sh validate-consumers
+scripts/sdk.sh publish
+```
+
+`publish-all` remains available as an alias for the publish command.
+
 ## Examples
 
 ```bash

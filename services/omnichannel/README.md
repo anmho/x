@@ -78,25 +78,32 @@ Proto and SDK lifecycle now follows a publish-first flow:
 - Proto module: `backend/proto` (`buf.build/anmhela/omnichannel`)
 - SDKs are published from BSR and consumed as versioned dependencies
 - Client SDKs should not be generated and manually versioned inside app repos
+- Local module details live in [backend/proto/README.md](backend/proto/README.md)
 
 Commands:
 
 ```bash
-# Validate proto changes
+./scripts/sdk.sh status
 ./scripts/sdk.sh lint
+./scripts/sdk.sh breaking
+./scripts/sdk.sh validate-consumers
+# Publish the module and announce the resolved versions
+./scripts/sdk.sh publish
 
-# Push module to BSR
-./scripts/sdk.sh push
-
-# Publish ES + Go ConnectRPC SDK versions
-SDK_VERSION=v1.0.0 ./scripts/sdk.sh publish-all
+# Compatibility alias for older documentation
+./scripts/sdk.sh publish-all
 
 # Local server-side stub generation (backend runtime only)
 ./scripts/sdk.sh generate-server
+
+# Local SDK generation helpers
+./scripts/sdk.sh generate-es
+./scripts/sdk.sh generate-go
 ```
 
-See [backend/proto/README.md](backend/proto/README.md) for details.
-CI workflow: `.github/workflows/publish-connectrpc-sdks.yml` (requires `BUF_TOKEN` secret).
+The GitHub workflow `.github/workflows/publish-connectrpc-sdks.yml` runs this publish flow automatically on merges to `main` that touch the proto module, and it keeps `workflow_dispatch` available for retries or backfills.
+
+See [backend/proto/README.md](backend/proto/README.md) for the publish-first contract and local generation notes.
 
 ## Manual Start (Without Docker Compose)
 
@@ -225,7 +232,7 @@ omnichannel/
 ├── docker-compose.yml                  # One-command local stack
 └── scripts/
     ├── stack.sh                        # Compose helper
-    ├── sdk.sh                          # Buf lint/push/publish/generate helper
+    ├── sdk.sh                          # Buf lint/publish/generate helper
     ├── dev-up.sh                       # Start all services
     ├── dev-down.sh                     # Stop all services
     ├── dev-logs.sh                     # Stream logs

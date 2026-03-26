@@ -26,17 +26,13 @@ npm run verify:docs
 
 ```bash
 ./scripts/sdk.sh lint
+./scripts/sdk.sh breaking
 ./scripts/sdk.sh generate-es
 ./scripts/sdk.sh generate-go
+./scripts/sdk.sh validate-consumers
 ```
 
-Direct Buf generation from proto source:
-
-```bash
-cd services/omnichannel/backend/proto
-../../../../node_modules/.bin/buf generate --template buf.gen.client.yaml
-../../../../node_modules/.bin/buf generate --template buf.gen.server.yaml
-```
+See `services/omnichannel/backend/proto/README.md` for the publish-first module contract and local Buf generation commands.
 
 Agent control has its own local generation path when you are iterating on unpublished contract changes:
 

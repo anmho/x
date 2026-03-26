@@ -24,15 +24,21 @@ Current blockers:
 
 ## SDK Publish to Buf Registry
 
+The automated path lives in `.github/workflows/publish-connectrpc-sdks.yml`. It runs on merges to `main` that touch the proto module and still supports `workflow_dispatch` for retries or backfills.
+
 ```bash
-./scripts/sdk.sh push
-./scripts/sdk.sh publish-all
+./scripts/sdk.sh status
+./scripts/sdk.sh lint
+./scripts/sdk.sh breaking
+./scripts/sdk.sh validate-consumers
+./scripts/sdk.sh publish
 ```
 
 Required setup:
 
 - `buf registry login` with a valid Buf API token.
-- Optional `SDK_VERSION=vX.Y.Z` for explicit version creation when supported.
+- `BUF_TOKEN` for the GitHub Actions publish workflow.
+- `publish` is fail-closed: lint, breaking checks, and in-repo consumer validation run before the push, and version output is only announced after registry resolution succeeds.
 
 For agent control, publish generated SDKs as the default consumption path and treat local generated output as development-only override material.
 

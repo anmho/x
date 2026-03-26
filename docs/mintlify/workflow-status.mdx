@@ -23,7 +23,7 @@ This table reflects commands executed from `/Users/andrewho/repos/projects/x` on
 | SDK generate (ES/Go) | `./scripts/sdk.sh generate-es` / `generate-go` | Working | Omnichannel local generation succeeds. |
 | Agent control proto generate | `buf generate --template ...` from `services/agent-control-api/proto` | Working | ConnectRPC Go server stubs and local TypeScript SDK output generate from the service-local proto module. |
 | Agent control local API | `go run ./cmd/api` in `services/agent-control-api` | Working | Local control plane starts with Postgres and serves the ConnectRPC `agentcontrol.v1.AgentControlService`. |
-| SDK push/publish | `./scripts/sdk.sh push` / `publish-all` | Blocked | Requires valid `BUF_TOKEN` / `buf registry login`. |
+| SDK publish | `./scripts/sdk.sh publish` / `publish-all` | Blocked | Requires valid `BUF_TOKEN` / `buf registry login`; merge-triggered workflow now handles proto changes on `main`. |
 | Docs verify | `npm run verify:docs` (with Node `24.14.0`) | Working | Verifies docs config structure and that all navigation pages exist. |
 | Docs dev server | `npm run docs:dev` | Working (manual) | Starts Mintlify dev mode; long-running command intended for interactive use. |
 | Deploy dry-run | `./platform deploy --project cloud-console --dry-run` | Blocked | Requires secrets such as `CLOUDFLARE_API_TOKEN`. |
