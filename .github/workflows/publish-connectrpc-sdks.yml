@@ -1,0 +1,46 @@
+name: Publish ConnectRPC SDKs
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/sdk.sh"
+      - "scripts/sdk-core.sh"
+      - "services/omnichannel/backend/proto/**"
+      - "services/omnichannel/README.md"
+      - ".github/workflows/publish-connectrpc-sdks.yml"
+  workflow_dispatch: {}
+
+concurrency:
+  group: publish-connectrpc-sdks-main
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish and announce ConnectRPC SDKs
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      BUF_TOKEN: ${{ secrets.BUF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+          cache: "npm"
+          cache-dependency-path: package-lock.json
+
+      - name: Setup Buf CLI
+        uses: bufbuild/buf-setup-action@v1
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Publish ConnectRPC SDKs
+        run: ./scripts/sdk.sh publish
