@@ -20,6 +20,7 @@ Add these in **Dashboard → Cloud Agents → Secrets**:
 | `GITHUB_PERSONAL_ACCESS_TOKEN` | GitHub MCP (PR creation, repo access) | `repo`, `read:packages` |
 | `LINEAR_API_KEY` | Linear MCP (OAuth preferred) or CLI fallback (create-issues when MCP unavailable) | [linear.app/settings/api](https://linear.app/settings/api) — Ralph loop friendly |
 | `GREPTILE_API_KEY` | Greptile MCP (code search/analysis) | [app.greptile.com/settings/api](https://app.greptile.com/settings/api) |
+| `STITCH_API_KEY` | Google Stitch MCP (UI design) | [stitch.withgoogle.com/settings](https://stitch.withgoogle.com/settings) — local harnesses use Vault via `mcp-stitch`; cloud needs this secret |
 | `LINEAR_API_KEY` | Linear CLI fallback (create-issues when MCP unavailable) | [linear.app/settings/api](https://linear.app/settings/api) — Ralph loop friendly |
 
 Create a GitHub PAT at [github.com/settings/tokens/new](https://github.com/settings/tokens/new).
@@ -50,6 +51,12 @@ Add and enable these in **cursor.com/agents** → MCP dropdown:
 - If startup reports missing `GREPTILE_API_KEY`, the secret is absent from the active agent/session environment and the agent must be restarted after adding it.
 
 See [greptile-mcp-setup.md](./greptile-mcp-setup.md) for full setup (Cursor, Claude Code, Codex).
+
+### 4. Stitch MCP (optional)
+
+- **Docs:** [stitch-mcp-setup.md](./stitch-mcp-setup.md)
+- **Local:** stdio via `~/.local/bin/mcp-stitch` (Vault-backed; no env var in shell)
+- **Cloud:** add `STITCH_API_KEY` to Secrets, then configure per [Stitch MCP setup](https://stitch.withgoogle.com/docs/mcp/setup) (HTTP transport; stdio wrapper does not run in cloud)
 
 ---
 

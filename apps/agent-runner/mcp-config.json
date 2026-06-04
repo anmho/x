@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "tools": {
+      "url": "http://localhost:8765/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MCP_API_KEY}"
+      }
+    },
+    "stitch": {
+      "command": "/Users/andrewho/.local/bin/mcp-stitch",
+      "args": []
+    },
+    "grafana": {
+      "command": "/Users/andrewho/.local/bin/mcp-grafana",
+      "args": []
+    }
+  }
+}
