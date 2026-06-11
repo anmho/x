@@ -29,5 +29,11 @@
   },
   "devDependencies": {
     "nx": "^22.5.4"
+  },
+  "overrides": {
+    "brace-expansion": "1.1.15",
+    "tmp": ">=0.2.6",
+    "follow-redirects": "1.16.0",
+    "axios": "1.17.0"
   }
 }
